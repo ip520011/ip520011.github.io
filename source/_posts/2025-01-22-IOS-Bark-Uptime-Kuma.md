@@ -2,6 +2,18 @@
 title: "开箱即用！一款注重隐私、安全可控的IOS自定义通知推送工具——Bark，配合Uptime Kuma搭建网站监控！"
 date: 2025-01-22 11:42:00
 updated: 2025-01-22 13:12:51
+tags:
+  - "Bark"
+  - "Debian"
+  - "DNS"
+  - "Docker"
+  - "Docker Compose"
+  - "GitHub"
+  - "Nginx"
+  - "Uptime Kuma"
+  - "VPS"
+categories:
+  - "监控与自动化"
 ---
 
 # 1.前言

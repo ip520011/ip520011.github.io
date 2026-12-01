@@ -3,9 +3,11 @@ title: "brew install 安装指定版本软件"
 date: 2024-06-14 14:25:00
 updated: 2024-09-27 17:21:18
 categories:
-  - "linux"
+  - "开发与工具"
 tags:
-  - "homebrew"
+  - "GitHub"
+  - "Homebrew"
+  - "Python"
 ---
 
 - 工具 - brew install 安装指定版本软件（protobuf 为例）

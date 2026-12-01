@@ -3,7 +3,11 @@ title: "通过 CloudFlare Workers 部署 Github 文件加速"
 date: 2024-09-10 16:53:00
 updated: 2024-09-13 09:41:37
 categories:
-  - "linux"
+  - "网络与域名"
+tags:
+  - "Cloudflare"
+  - "GitHub"
+  - "Python"
 ---
 
 > 项目地址：hunshcn/gh-proxy: github release、archive 以及项目文件的加速项目

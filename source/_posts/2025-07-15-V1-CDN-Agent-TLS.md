@@ -4,6 +4,13 @@ date: 2025-07-15 10:23:00
 updated: 2025-07-15 10:23:00
 tags:
   - "哪吒监控"
+  - "Cloudflare"
+  - "DNS"
+  - "GitHub"
+  - "IPv6"
+  - "Nginx"
+categories:
+  - "监控与自动化"
 ---
 
 # 前期准备

@@ -3,9 +3,10 @@ title: "IO的处理--Excel文件和XML文件"
 date: 2018-08-01 05:53:50
 updated: 2018-08-01 07:04:12
 categories:
-  - "旧站归档"
+  - "开发与工具"
 tags:
   - "Python"
+  - "旧站归档"
 ---
 
 ## Python对Excel文件的操作

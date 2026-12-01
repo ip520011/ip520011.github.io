@@ -3,11 +3,16 @@ title: "docker-compose部署gh-proxy(GitHub加速代理)"
 date: 2024-06-17 14:46:00
 updated: 2024-09-27 17:21:54
 categories:
-  - "docker"
+  - "网络与域名"
 tags:
-  - "docker"
+  - "代理"
+  - "Cloudflare"
+  - "DNS"
+  - "Docker"
+  - "Docker Compose"
   - "gh-proxy"
-  - "proxy"
+  - "GitHub"
+  - "Python"
 ---
 
 # gh-proxy

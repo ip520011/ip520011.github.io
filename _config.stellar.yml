@@ -98,11 +98,12 @@ article:
     card_layout: classic
     show_tags: true
   category_colors:
-    linux: '#00BCD4'
-    docker: '#2196F3'
-    nginx: '#3DC550'
-    cloudflare: '#F38020'
-    typecho: '#8E44AD'
+    Linux 运维: '#00BCD4'
+    Docker 与自托管: '#2196F3'
+    网络与域名: '#F38020'
+    建站: '#8E44AD'
+    监控与自动化: '#3DC550'
+    开发与工具: '#7C4DFF'
   show_reading_time: true
   related_posts_limit: 0
   footer:

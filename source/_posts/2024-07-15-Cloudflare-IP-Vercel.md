@@ -3,7 +3,11 @@ title: "白嫖Cloudflare优选IP给Vercel网站加速"
 date: 2024-07-15 11:24:00
 updated: 2024-09-13 09:45:15
 categories:
-  - "linux"
+  - "网络与域名"
+tags:
+  - "Cloudflare"
+  - "DNS"
+  - "Vercel"
 ---
 
 # 提示

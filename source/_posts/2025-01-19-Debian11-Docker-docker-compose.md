@@ -2,6 +2,15 @@
 title: "Debian11安装Docker及docker-compose教程（国内版）"
 date: 2025-01-19 11:32:00
 updated: 2025-01-19 11:43:08
+tags:
+  - "Debian"
+  - "Docker"
+  - "Docker Compose"
+  - "GitHub"
+  - "Linux"
+  - "Nginx"
+categories:
+  - "Docker 与自托管"
 ---
 
 > 国外版教程见官方文档：https://docs.docker.com/engine/install/debian/

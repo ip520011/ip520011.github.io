@@ -3,9 +3,10 @@ title: "组合数据类型--list&tuple"
 date: 2018-07-17 13:32:30
 updated: 2018-07-17 01:18:33
 categories:
-  - "旧站归档"
+  - "开发与工具"
 tags:
   - "Python"
+  - "旧站归档"
 ---
 
 ## List列表

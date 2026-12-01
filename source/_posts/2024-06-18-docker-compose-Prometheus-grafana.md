@@ -3,11 +3,12 @@ title: "一、使用docker-compose快速部署Prometheus+grafana环境"
 date: 2024-06-18 09:13:00
 updated: 2024-09-27 17:23:19
 categories:
-  - "linux"
+  - "监控与自动化"
 tags:
-  - "docker-compose"
-  - "grafana"
-  - "prometheus"
+  - "Docker"
+  - "Docker Compose"
+  - "Grafana"
+  - "Prometheus"
 ---
 
 > 由于最近公司服务频繁出问题，老板很生气，下面的人都很不好过，于是老大让加一下业务监控，来观察线上数据状态。

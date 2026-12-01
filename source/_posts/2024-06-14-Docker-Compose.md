@@ -3,7 +3,14 @@ title: "Docker Compose - 安装"
 date: 2024-06-14 14:19:00
 updated: 2024-09-27 17:20:00
 categories:
-  - "linux"
+  - "Docker 与自托管"
+tags:
+  - "Docker"
+  - "Docker Compose"
+  - "GitHub"
+  - "MySQL"
+  - "Nginx"
+  - "Redis"
 ---
 
 ### 什么是 Docker Compose？

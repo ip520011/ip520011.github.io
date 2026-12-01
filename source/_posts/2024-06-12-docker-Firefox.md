@@ -3,12 +3,14 @@ title: "docker安装在线版Firefox"
 date: 2024-06-12 10:29:00
 updated: 2024-09-27 17:19:28
 categories:
-  - "docker"
+  - "Docker 与自托管"
 tags:
-  - "Firefox"
-  - "docker"
-  - "docker-compose"
   - "浏览器"
+  - "Docker"
+  - "Docker Compose"
+  - "Firefox"
+  - "GitHub"
+  - "Linux"
 ---
 
 > Linux 服务器如果想使用浏览器可能需要安装一个桌面环境

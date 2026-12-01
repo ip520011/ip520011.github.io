@@ -3,6 +3,10 @@ title: "Hello World"
 date: 2018-07-10 12:13:27
 updated: 2018-07-10 12:23:12
 categories:
+  - "开发与工具"
+tags:
+  - "GitHub"
+  - "Hexo"
   - "旧站归档"
 ---
 

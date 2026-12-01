@@ -2,6 +2,14 @@
 title: "用双栈 VPS 做 IPv4 → IPv6 的 MySQL 端口转发（socat + systemd）"
 date: 2026-03-02 14:19:00
 updated: 2026-03-02 14:21:33
+tags:
+  - "CentOS"
+  - "Debian"
+  - "IPv6"
+  - "MySQL"
+  - "VPS"
+categories:
+  - "网络与域名"
 ---
 
 # 用双栈 VPS 做 IPv4 → IPv6 的 MySQL 端口转发（socat + systemd）

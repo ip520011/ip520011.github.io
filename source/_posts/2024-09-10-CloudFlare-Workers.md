@@ -3,7 +3,11 @@ title: "CloudFlare Workers 设置使用自己的域名"
 date: 2024-09-10 16:47:00
 updated: 2024-09-13 09:42:04
 categories:
-  - "linux"
+  - "网络与域名"
+tags:
+  - "Cloudflare"
+  - "DNS"
+  - "GitHub"
 ---
 
 > CloudFlare 是全球知名 CDN 解决方案和域名注册解析方案供应商，Workers 是其前不久推出的一款基于其强大的 CDN 全球云网络上的无服务器应用程序。

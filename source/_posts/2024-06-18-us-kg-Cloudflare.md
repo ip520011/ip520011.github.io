@@ -3,9 +3,10 @@ title: "教你申请永久免费的 us.kg 域名 支持接入 Cloudflare"
 date: 2024-06-18 11:23:00
 updated: 2024-09-13 09:46:16
 categories:
-  - "linux"
+  - "网络与域名"
 tags:
-  - "cloudflare"
+  - "Cloudflare"
+  - "DNS"
   - "us.kg"
 ---
 

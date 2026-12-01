@@ -3,7 +3,13 @@ title: "docker-compose 部署 gitlab"
 date: 2024-06-14 15:06:00
 updated: 2024-09-27 17:21:37
 categories:
-  - "linux"
+  - "Docker 与自托管"
+tags:
+  - "DNS"
+  - "Docker"
+  - "Docker Compose"
+  - "GitLab"
+  - "SSH"
 ---
 
 ### 1. 创建文件夹

@@ -3,7 +3,12 @@ title: "Debian安装docker和docker-compose"
 date: 2024-07-04 21:18:00
 updated: 2024-12-19 16:29:42
 categories:
-  - "linux"
+  - "Docker 与自托管"
+tags:
+  - "Debian"
+  - "Docker"
+  - "Docker Compose"
+  - "Linux"
 ---
 
 > 官方安装教程：https://docs.docker.com/engine/install/debian/

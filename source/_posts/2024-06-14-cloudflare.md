@@ -3,7 +3,11 @@ title: "通过cloudflare实现内网穿透"
 date: 2024-06-14 14:18:53
 updated: 2024-06-14 14:18:53
 categories:
-  - "linux"
+  - "网络与域名"
+tags:
+  - "Cloudflare"
+  - "DNS"
+  - "Linux"
 ---
 
 # 1.下载程序
