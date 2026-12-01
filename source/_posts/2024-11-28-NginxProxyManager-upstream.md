@@ -2,7 +2,6 @@
 title: "NginxProxyManager 配置upstream 负载均衡"
 date: 2024-11-28 15:48:00
 updated: 2024-11-28 15:52:41
-cover: "/images/covers/nginx.webp"
 ---
 
 NPM 默认不支持配置 upstream 来配置多个后端服务进行负载均衡。

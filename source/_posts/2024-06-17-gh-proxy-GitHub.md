@@ -2,7 +2,6 @@
 title: "docker-compose部署gh-proxy(GitHub加速代理)"
 date: 2024-06-17 14:46:00
 updated: 2024-09-27 17:21:54
-cover: "/images/covers/docker.webp"
 categories:
   - "docker"
 tags:

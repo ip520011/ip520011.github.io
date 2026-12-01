@@ -2,7 +2,6 @@
 title: "CloudFlare Workers 设置使用自己的域名"
 date: 2024-09-10 16:47:00
 updated: 2024-09-13 09:42:04
-cover: "/images/covers/cloudflare.webp"
 categories:
   - "linux"
 ---

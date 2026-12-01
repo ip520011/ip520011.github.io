@@ -2,7 +2,6 @@
 title: "通过 CloudFlare Workers 部署 Github 文件加速"
 date: 2024-09-10 16:53:00
 updated: 2024-09-13 09:41:37
-cover: "/images/covers/cloudflare.webp"
 categories:
   - "linux"
 ---

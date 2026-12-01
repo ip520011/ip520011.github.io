@@ -2,7 +2,6 @@
 title: "docker-compose快速安装typecho"
 date: 2024-06-11 15:47:00
 updated: 2024-11-28 15:30:13
-cover: "/images/covers/docker.webp"
 categories:
   - "docker"
   - "linux"

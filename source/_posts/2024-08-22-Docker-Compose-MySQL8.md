@@ -2,7 +2,6 @@
 title: "Docker Compose--安装MySQL8的方法(实例)"
 date: 2024-08-22 11:00:00
 updated: 2024-12-19 10:43:46
-cover: "/images/covers/docker.webp"
 categories:
   - "linux"
 ---

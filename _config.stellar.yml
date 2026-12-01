@@ -14,7 +14,7 @@ leftbar:
   menu_columns: 1
   menu:
     - id: post
-      title: 首页
+      title: 博客
       icon: default:documents
       url: /
       accent: '#1BCDFC'
@@ -23,11 +23,6 @@ leftbar:
       icon: default:category
       url: /categories/
       accent: '#F44336'
-    - id: tags
-      title: 标签
-      icon: default:hashtag
-      url: /tags/
-      accent: '#3DC550'
     - id: archives
       title: 归档
       icon: default:calendar
@@ -100,8 +95,7 @@ article:
   banner:
     background: true
   listing:
-    card_layout: hero
-    cover_ratio: 2
+    card_layout: classic
     show_tags: true
   category_colors:
     linux: '#00BCD4'
@@ -117,7 +111,7 @@ article:
       - qrcode
 
 appearance:
-  preset: glass
+  preset: card
   color_scheme: auto
   colors:
     primary: 'hsl(192 95% 52%)'

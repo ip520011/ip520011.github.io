@@ -2,7 +2,6 @@
 title: "Debian安装docker和docker-compose"
 date: 2024-07-04 21:18:00
 updated: 2024-12-19 16:29:42
-cover: "/images/covers/docker.webp"
 categories:
   - "linux"
 ---
