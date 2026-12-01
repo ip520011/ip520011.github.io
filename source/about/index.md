@@ -1,31 +1,41 @@
 ---
 title: "关于"
 date: 2024-06-11 15:11:00
-updated: 2024-11-06 15:16:11
+updated: 2026-12-01 17:00:00
 ---
 
-![image.png][1]
-# Laoyang's Blog
+![老阳的头像][1]
 
-Hi！你好，我是Laoyang's Blog的作者
-在这里我会分享我在工作过程中，遇到的一些技术上的问题，以及一些比较便利的工具等，或许你想更多的了解我？
+# 你好，我是老阳
 
-# 🍀个人简介
-<input type="checkbox" checked> 一名籍籍无名的开发</input>
-<input type="checkbox" checked> 是社畜了</input>
-<input type="checkbox" checked> 正在学习Vue、Golang、Python</input>
-<input type="checkbox" checked> 正在从事后端开发</input>
-<input type="checkbox" checked> [我的GitHub](https://github.com/ip520011)</input>
+目前从事后端开发，平时喜欢折腾 Linux、VPS、Docker、网络工具以及各种自托管服务。
 
-# 建站缘由
-由于在Ucloud买了三年服务器，开始学习建站、Linux、博客搭建，从此入了服务器的坑，一发不可收拾
+这个博客主要记录实际使用过程中的配置、部署、排错和工具选择，希望内容尽量直接、可复现，也方便自己以后回看。
 
-无意中看到了基于typecho框架的butterfly，太好看了，人生苦短，我用Typecho
+## 我在写什么
 
-# 博客简介
-- 全站https
-- 由 Hexo 与 Stellar 强力驱动
+- Linux、VPS 与服务器运维
+- Docker Compose 和自托管应用
+- Cloudflare、DNS、Nginx 与网络配置
+- 监控、自动化与效率工具
+- Python、Git 等开发笔记
+
+## 博客简史
+
+这里最早是一个记录 Python 学习过程的 Hexo 博客，后来迁移到 Typecho，现在使用 Hexo 和 Stellar 重新构建为静态站点。
+
+旧站文章和后续 Typecho 中的技术文章都已经整理到这里，并按照内容主题重新分类。
+
+## 关于本站
+
+- 使用 Hexo 8 和 Stellar 2 构建
+- 通过 GitHub Actions 自动部署
 - 静态托管于 GitHub Pages
+- 全站启用 HTTPS
+- 不提供评论区，主要用于个人记录
 
+## 找到我
 
-  [1]: /uploads/2024/06/2486020450.png
+GitHub：[ip520011](https://github.com/ip520011)
+
+[1]: /uploads/2024/06/2486020450.png
