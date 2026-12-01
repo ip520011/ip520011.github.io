@@ -1,6 +1,101 @@
 {
   "version": 1,
   "images": {
+    "https://ip520011.github.io/images/covers/cloudflare.webp": {
+      "updatedAt": "2026-12-01T08:29:56.118Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1200,
+        "height": 600
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          19.5061,
+          66.6882,
+          40.7122,
+          1
+        ]
+      }
+    },
+    "https://ip520011.github.io/images/covers/default.webp": {
+      "updatedAt": "2026-12-01T08:29:43.400Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1200,
+        "height": 600
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          231.4711,
+          47.2848,
+          47.1098,
+          1
+        ]
+      }
+    },
+    "https://ip520011.github.io/images/covers/docker.webp": {
+      "updatedAt": "2026-12-01T08:29:43.398Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1200,
+        "height": 600
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          205.7823,
+          62.6939,
+          33.1678,
+          1
+        ]
+      }
+    },
+    "https://ip520011.github.io/images/covers/linux.webp": {
+      "updatedAt": "2026-12-01T08:29:43.402Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1200,
+        "height": 600
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          192.1547,
+          65.4378,
+          33.1794,
+          1
+        ]
+      }
+    },
+    "https://ip520011.github.io/images/covers/nginx.webp": {
+      "updatedAt": "2026-12-01T08:29:56.115Z",
+      "dimensions": {
+        "status": "ready",
+        "width": 1200,
+        "height": 600
+      },
+      "color": {
+        "status": "ready",
+        "algorithm": "hsla-mean-v1",
+        "size": 64,
+        "hsla": [
+          158.9282,
+          62.096,
+          29.4211,
+          1
+        ]
+      }
+    },
     "https://ip520011.github.io/uploads/2024/06/1008082357.png": {
       "updatedAt": "2026-12-01T08:21:51.497Z",
       "dimensions": {

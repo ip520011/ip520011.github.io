@@ -2,6 +2,7 @@
 title: "随身wifi刷debian系统"
 date: 2024-06-18 09:22:00
 updated: 2024-09-27 17:25:54
+cover: "/images/covers/linux.webp"
 categories:
   - "linux"
 tags:

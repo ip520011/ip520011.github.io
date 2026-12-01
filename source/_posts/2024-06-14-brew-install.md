@@ -2,6 +2,7 @@
 title: "brew install 安装指定版本软件"
 date: 2024-06-14 14:25:00
 updated: 2024-09-27 17:21:18
+cover: "/images/covers/linux.webp"
 categories:
   - "linux"
 tags:

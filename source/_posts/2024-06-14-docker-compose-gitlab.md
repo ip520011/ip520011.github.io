@@ -2,6 +2,7 @@
 title: "docker-compose 部署 gitlab"
 date: 2024-06-14 15:06:00
 updated: 2024-09-27 17:21:37
+cover: "/images/covers/docker.webp"
 categories:
   - "linux"
 ---

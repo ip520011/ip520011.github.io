@@ -2,6 +2,7 @@
 title: "Docker Compose - 安装"
 date: 2024-06-14 14:19:00
 updated: 2024-09-27 17:20:00
+cover: "/images/covers/docker.webp"
 categories:
   - "linux"
 ---

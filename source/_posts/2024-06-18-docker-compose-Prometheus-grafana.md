@@ -2,6 +2,7 @@
 title: "一、使用docker-compose快速部署Prometheus+grafana环境"
 date: 2024-06-18 09:13:00
 updated: 2024-09-27 17:23:19
+cover: "/images/covers/docker.webp"
 categories:
   - "linux"
 tags:

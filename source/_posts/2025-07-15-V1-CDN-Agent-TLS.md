@@ -2,6 +2,7 @@
 title: "完整教程：搭建哪吒监控 V1 配置CDN，并启用 Agent TLS 连接"
 date: 2025-07-15 10:23:00
 updated: 2025-07-15 10:23:00
+cover: "/images/covers/default.webp"
 tags:
   - "哪吒监控"
 ---

@@ -5,6 +5,9 @@ leftbar:
     search: true
     style: regular
     ghuser: ip520011
+    image:
+      src: /uploads/2024/06/2486020450.png
+      variant: avatar
     name: Laoyang
     tagline: 记录技术、折腾与生活
     href: /
@@ -14,22 +17,32 @@ leftbar:
       title: 首页
       icon: default:documents
       url: /
+      accent: '#1BCDFC'
     - id: categories
       title: 分类
       icon: default:category
       url: /categories/
+      accent: '#F44336'
     - id: tags
       title: 标签
       icon: default:hashtag
       url: /tags/
+      accent: '#3DC550'
     - id: archives
       title: 归档
       icon: default:calendar
       url: /archives/
+      accent: '#7C4DFF'
+    - id: friends
+      title: 友链
+      icon: default:link
+      url: /friend/
+      accent: '#FF9800'
     - id: about
       title: 关于
       icon: default:profile
       url: /about/
+      accent: '#B92ED1'
   widgets:
     - recent
 
@@ -48,6 +61,7 @@ footer:
     - title: 关于
       items:
         - "[关于本站](/about/)"
+        - "[友链](/friend/)"
         - "[GitHub](https://github.com/ip520011)"
   content: |
     本站由 [{author.name}](/) 使用 [{theme.name} {theme.version}]({theme.tree}) 主题创建。
@@ -62,3 +76,61 @@ search:
 
 comments:
   provider: null
+
+profiles:
+  post:
+    leftbar:
+      widgets:
+        - related
+        - recent
+    rightbar:
+      widgets:
+        - toc
+  page:
+    leftbar:
+      widgets:
+        - recent
+    rightbar:
+      widgets:
+        - toc
+
+article:
+  style: tech
+  paragraph_indent: never
+  banner:
+    background: true
+  listing:
+    card_layout: hero
+    cover_ratio: 2
+    show_tags: true
+  category_colors:
+    linux: '#00BCD4'
+    docker: '#2196F3'
+    nginx: '#3DC550'
+    cloudflare: '#F38020'
+    typecho: '#8E44AD'
+  show_reading_time: true
+  related_posts_limit: 0
+  footer:
+    show_tags: false
+    share:
+      - qrcode
+
+appearance:
+  preset: glass
+  color_scheme: auto
+  colors:
+    primary: 'hsl(192 95% 52%)'
+    accent: 'hsl(14 100% 62%)'
+    link: 'hsl(207 90% 58%)'
+  typography:
+    font_smoothing: antialiased
+
+features:
+  color_scheme_switch:
+    enabled: true
+  card_hover:
+    spotlight: true
+    tilt: true
+  heti:
+    enabled: true

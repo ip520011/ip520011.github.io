@@ -2,6 +2,7 @@
 title: "docker安装在线版Firefox"
 date: 2024-06-12 10:29:00
 updated: 2024-09-27 17:19:28
+cover: "/images/covers/docker.webp"
 categories:
   - "docker"
 tags:
