@@ -6,7 +6,7 @@ author: 老阳
 language: zh-CN
 timezone: Asia/Shanghai
 url: https://ip520011.github.io
-permalink: 'archives/:title/'
+permalink: ':year/:month/:day/:title/'
 permalink_defaults: null
 pretty_urls:
   trailing_index: false
