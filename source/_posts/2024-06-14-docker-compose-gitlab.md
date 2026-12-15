@@ -12,55 +12,55 @@ tags:
   - "SSH"
 ---
 
-### 1. 创建文件夹
+## 1. 创建文件夹
 
 ```bash
 mkdir gitlab && cd gitlab
 vim docker-compose.yml
 ```
 
-### 2. docker-compose.yml
+## 2. 编写 docker-compose.yml
 
-```yml
+```yaml
 version: '3'
 
 services:
-    gitlab:
-      image: 'twang2218/gitlab-ce-zh'
-      container_name: 'gitlab'
-      restart: always
-      hostname: '192.168.1.180' #部署机器的ip,非容器ip(因为是本地不是线上所以用ip，线上的话可以用域名)
-      environment:
-        TZ: 'Asia/Shanghai'
-        GITLAB_OMNIBUS_CONFIG: |
-         external_url 'http://192.168.1.180'  #使用这个地址访问gitlab web ui(因为是本地不是线上所以用ip，线上的话可以用域名)
-         gitlab_rails['gitlab_shell_ssh_port'] = 2222 #ssh clone代码地址
-         unicorn['port'] = 8888 #gitlab一个内部端口
-      ports:
-        - '80:80'        #web 80 端口
-       #- '443:443'      #web 443 端口,本次未使用就不开放了
-        - '2222:22'      #ssh 检出代码 端口
-      volumes:
-        - ./etc:/etc/gitlab             #Gitlab配置文件目录
-        - ./data:/var/opt/gitlab  #Gitlab数据目录
-        - ./logs:/var/log/gitlab   #Gitlab日志目录
+  gitlab:
+    image: 'twang2218/gitlab-ce-zh'
+    container_name: 'gitlab'
+    restart: always
+    hostname: '192.168.1.180' # 部署机器的 IP，非容器 IP
+    environment:
+      TZ: 'Asia/Shanghai'
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://192.168.1.180' # GitLab Web UI 地址
+        gitlab_rails['gitlab_shell_ssh_port'] = 2222 # SSH clone 代码地址
+        unicorn['port'] = 8888 # GitLab 内部端口
+    ports:
+      - '80:80' # Web 80 端口
+      # - '443:443' # Web 443 端口，本次未使用
+      - '2222:22' # SSH 检出代码端口
+    volumes:
+      - ./etc:/etc/gitlab # GitLab 配置文件目录
+      - ./data:/var/opt/gitlab # GitLab 数据目录
+      - ./logs:/var/log/gitlab # GitLab 日志目录
 ```
 
-### 3.执行
+## 3.执行
 
 ```bash
 docker-compose up -d
 ```
 
-这个执行时间可能稍微有点长，不妨你可以去泡一杯 coffee 休息一下～～
+首次启动可能需要一些时间，请耐心等待。
 
-### 4.访问 gitlab
-访问 http://192.168.1.103（即http://"docker-compose中ip/域名"）
+## 4. 访问 GitLab
+
+访问 `http://192.168.1.103`，地址需要与 `docker-compose.yml` 中配置的 IP 或域名一致。
 
 ![image.png][1]
 
-> 首次设置新密码 ： 12345678
-> 账号默认是 root
+{% note color:amber 初始账号 首次设置新密码：`12345678`；默认账号为 `root`。 %}
 
 ![image.png][2]
 

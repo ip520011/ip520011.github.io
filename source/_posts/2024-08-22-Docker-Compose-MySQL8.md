@@ -10,15 +10,15 @@ tags:
   - "MySQL"
 ---
 
-# 简介
+## 简介
 
 本文介绍使用 Docker compose 安装 MySQL8 的方法。
 
-# 脚本及配置
+## 脚本及配置
 
-## 目录结构
+### 目录结构
 
-```bash
+```text
 ├── docker-compose.yml # docker-compose.yml文件
 ├── conf
 │   └── my.cnf  # MySQL配置文件
@@ -29,9 +29,9 @@ tags:
 
 data、log 不需要手动创建，在 docker compose 运行时会自动创建。
 
-## docker-compose.yml
+### docker-compose.yml
 
-```yml
+```yaml
 version: "3.1"
 services:
   mysqldb:
@@ -64,9 +64,9 @@ services:
       - ./bak/:/bak/
 ```
 
-## my.cnf（mysql 配置文件）
+### my.cnf（mysql 配置文件）
 
-```conf
+```ini
 [client]
 default-character-set=utf8mb4
 
@@ -99,9 +99,9 @@ skip-name-resolve
 expire_logs_days=2
 ```
 
-# 运行 docker compose
+## 运行 docker compose
 
-## 法 1：到配置文件目录下运行
+### 方式 1：到配置文件目录下运行
 
 ```bash
 docker compose up
@@ -115,19 +115,19 @@ docker compose up
 docker compose up -d
 ```
 
--d：在后台运行。
+`-d`：在后台运行。
 
-## 法 2：指定配置文件
+### 方式 2：指定配置文件
 
 ```bash
 docker compose -f /work/docker/docker-compose/mysql/docker-compose.yml up
 ```
 
-> docker compose 的启动、停止等命令，全都是这样的，要么在配置文件目录下执行，要么指定配置文件。
+{% note color:amber 命令说明 启动、停止等 `docker compose` 命令，都需要在配置文件目录下执行，或者通过 `-f` 指定配置文件。 %}
 
-# 查看运行结果
+## 查看运行结果
 
-## compose 查看
+### compose 查看
 
 ```bash
 docker compose ls
@@ -135,45 +135,45 @@ docker compose ls
 
 ![image.png][1]
 
-## docker 查看
+### docker 查看
 
 ```bash
 docker ps
 ```
 
-# 给用户赋予权限
+## 给用户赋予权限
 
-## 进到 MySQL 这个 docker 中
+### 进到 MySQL 这个 docker 中
 
 ```bash
 docker exec -it mysql8 bash
 ```
 
-## 连接到 MySQL 服务
+### 连接到 MySQL 服务
 
 ```bash
 mysql -uroot -p
 ```
 
-回车后输入密码：123456，然后再回车即可。
+回车后输入密码 `123456`，再按回车即可。
 
-## 授予所有权限
+### 授予所有权限
 
-```bash
+```sql
 GRANT ALL ON *.* TO 'adminUser'@'%';
 ```
 
-## 刷新权限
+### 刷新权限
 
-```bash
+```sql
 FLUSH PRIVILEGES;
 ```
 
-# Navicat 连接测试
+## Navicat 连接测试
 
 ![image.png][2]
 
-# 停止容器
+## 停止容器
 
 ```bash
 docker compose stop
@@ -181,23 +181,23 @@ docker compose stop
 
 停止容器，但不删除容器。
 
-# 启动容器
+## 启动容器
 
 ```bash
 docker compose start
 ```
 
-# 删除容器
+## 删除容器
 
-## 法 1：rm
+### 方式 1：rm
 
 ```bash
 docker compose rm
 ```
 
-只删除容器
+只删除容器。
 
-## 法 2：down
+### 方式 2：down
 
 ```bash
 docker compose down

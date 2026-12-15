@@ -13,14 +13,13 @@ tags:
   - "Linux"
 ---
 
-> Linux 服务器如果想使用浏览器可能需要安装一个桌面环境
-> 太麻烦了，使用 docker 安装一个 fireFox 吧
-> 浏览器中使用浏览器
-> 推荐使用 docker-compose 安装
+{% box color:blue 文章说明 %}
+Linux 服务器若要直接使用浏览器，通常需要安装桌面环境。更简单的方式是通过 Docker 运行在线版 Firefox，并使用 Docker Compose 部署。
+{% endbox %}
 
-### 安装
+## 安装配置
 
-```yml
+```yaml
 version: '3.3'
 services:
   firefox:
@@ -40,17 +39,14 @@ services:
     restart: unless-stopped
 ```
 
-详细配置看：https://github.com/jlesage/docker-firefox
+完整配置说明见 [jlesage/docker-firefox](https://github.com/jlesage/docker-firefox)。
 
-### 中文乱码
+## 修复中文乱码
 
-通过 http://ip:5800 访问后发现中文全部乱码，
-
-下载中文字体复制到 docker 中，看的也是网上的教程，可以下载阿里巴巴普惠体
+通过 `http://IP:5800` 访问后，如果页面中的中文全部乱码，可以将中文字体复制到容器中。这里使用阿里巴巴普惠体：
 
 ```bash
 docker cp AlibabaPuHuiTi-2-65-Medium.ttf 6e661fc2223f:/usr/share/fonts
 ```
 
-> AlibabaPuHuiTi-2-65-Medium.ttf 为字体路径
-> 6e661fc2223f 为容器 id 或者容器名
+{% note color:amber 参数说明 第一个路径是字体文件所在位置；`6e661fc2223f` 是容器 ID，也可以替换成容器名。 %}

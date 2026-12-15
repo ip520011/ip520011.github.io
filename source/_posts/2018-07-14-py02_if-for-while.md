@@ -9,9 +9,9 @@ tags:
   - "旧站归档"
 ---
 
-## 1 条件语句
+## 1. 条件语句
 
-```bash
+```python
 单判断：
 if 条件:
    代码
@@ -32,19 +32,19 @@ else:
    代码
 ```
 
-## 2 逻辑运算符： and、or、not
+## 2. 逻辑运算符： and、or、not
 
 and:左右两端都是布尔型，其结果也为布尔型.当左右两端的值都为True，其结果才为True，有一方为False，其结果一定为False.  
 or:左右两端都是布尔型，其结果也为布尔型.当左右两端的值有一方为True时，其结果就为True，只有在双方都为False时，其结果才为False.  
 not：属于单目运算，其结果也是布尔型.其作用就是求反，如果变量为True，结果为False，如果为False，其结果为True.  
 逻辑运算、比较运算常用在条件中使用.同时，这两种运算符经常配合使用.
 
-## 3 循环控制语句
+## 3. 循环控制语句
 
 for循环  
 第一种：（推荐）
 
-```bash
+```text
 for 变量 in 集合：
     代码
 ```
@@ -53,7 +53,7 @@ for 变量 in 集合：
 注意：这种方式只能用在集合数据上，比如：字符串、列表、元组、字典等内容.  
 例如：
 
-```bash
+```python
 string1 = 'hello world'
 for item in string1:
 	print(item)
@@ -72,7 +72,7 @@ d
 
 第二种：传统式，配合range()函数使用.通过range()函数指定了循环的范围.
 
-```bash
+```python
 for i range(循环次数):
     代码
 ```
@@ -81,7 +81,7 @@ for i range(循环次数):
 range()函数：  
 函数格式：
 
-```bash
+```text
 range(stop) :缺省情况下，表示从0开始，循环n次
 range(star,stop[,step])
 ```
@@ -89,7 +89,7 @@ range(star,stop[,step])
 其中，star：循环开始的值，stop：循环次数，step：循环步长.注意此处循环，会根据stop中的值循环规定的次数，但是显示时会从start位置开始.  
 例如：
 
-```bash
+```python
 for i in range(3,10):
 	print(i,end=' ')
 3 4 5 6 7 8 9 
@@ -101,7 +101,7 @@ range(1,10)
 
 for循环的常用方式：嵌套
 
-```bash
+```python
 for i in range(次数):
 
     for j in range(次数):
@@ -111,7 +111,7 @@ for i in range(次数):
 while循环  
 格式：
 
-```bash
+```python
 while 条件：
            代码
 ```

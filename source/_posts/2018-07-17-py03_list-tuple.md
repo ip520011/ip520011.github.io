@@ -11,15 +11,15 @@ tags:
 
 ## List列表
 
-### 1 概念
+### 1. 概念
 
 List数据，首先它可以存储各种数据类型，比如：数值、字符串、布尔型等等；其次，列表中的元素可以随时进行删除、修改、增加，其长度随之变化；同时，列表也是有序的，我们同样可以使用循环对其进行遍历。
 
-### 2 声明与赋值
+### 2. 声明与赋值
 
 1、声明列表同时进行赋值
 
-```bash
+```python
 list1 = [1,2,3,4,5]
 list2 = ['one','two','three']
 list3 = [1,'two',3,'four']
@@ -28,7 +28,7 @@ list3 = [1,'two',3,'four']
 我们通过观察，可以发现列表是有序的。那么通过for in 方式可以对其进行快速遍历  
 比如：
 
-```bash
+```python
 for item in list1:
     print(item,end=' ')
 1 2 3 4 5
@@ -43,7 +43,7 @@ list1 = list() 此时，python会生成一个空列表,即：\[\]
 函数格式：list.append(元素)  
 返回值：列表长度+1
 
-```bash
+```text
 list1.append(6)
 [1, 2, 3, 4, 5, 6]
 ```
@@ -53,7 +53,7 @@ list1.append(6)
 函数格式：list.extend(子列表)  
 返回值：列表长度+n
 
-```bash
+```python
 sublist = [7,8,9]
 list1.extend(sublist)
 [1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -62,8 +62,8 @@ list1.extend(sublist)
 第三种，使用“+”运算符，连接两个列表，其结果会生成一个新的列表。同时原来两个列表不变。  
 例如：
 
-```bash
-sublist
+```python-repl
+>>> sublist
 [7, 8, 9]
 >>> list3
 [1, 2, 3, 4, 5]
@@ -79,7 +79,7 @@ sublist
 函数格式：list.insert(idx，元素),其中：idx代表要插入的索引位  
 返回值：列表长度+1
 
-```bash
+```text
 list1.insert(4,'four')
 [1, 2, 3, 4, 'four', 5, 6, 7, 8, 9]
 ```
@@ -90,7 +90,7 @@ list1.insert(4,'four')
 通过索引位，找到指定的列表元素，重新对其进行赋值即可完成修改操作。  
 例如：
 
-```bash
+```text
 list1=>[1, 2, 3]
 list1[2] = 5
 [1, 2, 5]
@@ -107,7 +107,7 @@ list.pop(idx):idx指定的下表索引位置。
 此处pop()与remove()类似，但是区别在于pop()会将移除的元素返回。  
 第三种，使用del删除指定的列表片段或列表本身
 
-```bash
+```text
 del list[idx]        删除指定索引位对应的元素
 del list             删除整个列表，同时释放该列表所占用的内存空间
 del list[star:end]   删除指定的列表片段
@@ -115,7 +115,7 @@ del list[star:end]   删除指定的列表片段
 
 del与clear()的区别
 
-```bash
+```text
 del list VS list.clear()
 1、del 可以将列表的内容进行删除，同时将列表所占内存进行释放。
 2、clear()只是将列表中的内容进行清空，原列表内容为空。
@@ -125,7 +125,7 @@ del list VS list.clear()
 在列表中我们使用+运算符，可以将两个列表进行连接，生成一个新的列表。  
 比如：
 
-```bash
+```python
 list1 = [1,2,3]  
 list2 = [4,5,6]  
 list1+list2=>[1,2,3,4,5,6]
@@ -134,7 +134,7 @@ list1+list2=>[1,2,3,4,5,6]
 使用\*运算符，可以将目标列表的内容重复N次，并生成一个新的列表。  
 比如：
 
-```bash
+```python
 list1 = [1,2,3] 
 list1*2=>[1,2,3,1,2,3]
 ```
@@ -191,7 +191,7 @@ list1 = list(string1)
 列表比较运算符操作  
 相当于列表使用普通的比较运算符
 
-```bash
+```python
 import operator
 operator.ge()         大于等于   >=
 operator.gt()         大于       >
@@ -209,7 +209,7 @@ operator.lt()          小于      <
 函数格式：str.split(分隔符)  
 返回值：将字符串，根据指定的分隔符，转换为列表
 
-```bash
+```python
 string1 = "锅包肉 肠粉 毛血旺 宫保鸡丁"
 list2 = string1.split(' ')
 list2
@@ -220,7 +220,7 @@ list2
 函数格式:’分隔符’.join(list)  
 返回值：将指定的列表中的元素，通过分隔符进行连接，转换为字符串
 
-```bash
+```python
 list2 = ['锅包肉', '肠粉', '毛血旺', '宫保鸡丁']
  ' '.join(list2)
 '锅包肉 肠粉 毛血旺 宫保鸡丁'
@@ -228,7 +228,7 @@ list2 = ['锅包肉', '肠粉', '毛血旺', '宫保鸡丁']
 
 冒泡排序
 
-```bash
+```python
 list1 = [80,100,67,1,34,10]
 
 for m in range(len(list1)):
@@ -243,13 +243,13 @@ print(list1)
 
 ## Tuple元组
 
-### 1 元组的概念
+### 1. 元组的概念
 
 元组是值的有序序列，里面可以存储各种数据类型的元素。但是元组一旦被赋值后，其内容就不可被改变。
 
-### 2 声明与赋值
+### 2. 声明与赋值
 
-```bash
+```python
 第一种，tup = a,b,c,d
 第二种，tup = (a,b,c,d) 推荐使用该种声明方式。
 第三种，tup = tuple() 声明一个空的元组对象
@@ -257,24 +257,24 @@ print(list1)
 tuple1 = (1,)或tuple1 = 1,一定要在元素后面加上一个,号，与普通变量赋值进行区分。
 ```
 
-### 3 常用操作
+### 3. 常用操作
 
-```bash
+```text
 +、*、in、遍历等等，参考列表。
 ```
 
-### 4 元组与列表转换
+### 4. 元组与列表转换
 
 元组转为列表：
 
-```bash
+```text
 tuple1 = (1,2,3)
 list1 = list(tuple1)
 ```
 
 列表转为元组
 
-```bash
+```python
 list1 = [1,2,3]
 tuple1 = tuple(list1)
 ```

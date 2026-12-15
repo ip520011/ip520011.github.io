@@ -11,56 +11,71 @@ tags:
 
 ## Python对Excel文件的操作
 
-### 1、需要三个主要的模块
+### 1. 需要三个主要的模块
 
-xlrd:用来读取Excel文件中的内容  
-xlwt：用来生成Excel文件  
-xlutils：用来实现Excel文件的复制
+- `xlrd`：读取 Excel 文件中的内容。
+- `xlwt`：生成 Excel 文件。
+- `xlutils`：复制和修改 Excel 文件。
 
-### 2、
+### 2. 模块的基本使用
 
-#### 首先：xlrd
+#### xlrd：读取 Excel
 
-open\_workbook()  
-函数格式：open\_workbook(文件名)  
-返回值：返回Excel对象  
-说明：打开指定的Excel文件，生成一个Excel对象用来实现读取行、列及单元格内容
+**`open_workbook()`**
 
-函数格式：sheet\_by\_name(sheet页面名)/sheet\_by\_index(sheet页索引位，默认从0开始)  
-返回值：sheet页对象  
-说明：找到指定的sheet页，生成一个对应的sheet页对象，对其内部的数据进行检索
+- 函数格式：`open_workbook(文件名)`
+- 返回值：Excel 对象
+- 说明：打开指定的 Excel 文件，生成一个用于读取行、列及单元格内容的对象。
 
-函数格式：sheet.cell(rownum,colnum)  
-返回值：返回指定行列的单元格对象，如果要获取其中的内容，调用value属性。  
-说明：通过指定行、列，能够确认一个单元格。
+**`sheet_by_name()` / `sheet_by_index()`**
 
-#### 其次：xlwt
+- 函数格式：`sheet_by_name(sheet页面名)` / `sheet_by_index(sheet页索引位，默认从 0 开始)`
+- 返回值：sheet 页对象
+- 说明：找到指定的 sheet 页，生成对应的 sheet 页对象，用于检索内部数据。
 
-函数名称：Workbook()  
-返回值：返回一个新创建的Excel空对象  
-说明：该函数用来生成一个Excel对象，但是该对象没有任何内容
+**`sheet.cell()`**
 
-函数名称：add\_sheet(sheet名字)  
-返回值：返回一个新创建的sheet页对象  
-说明：该函数用来新增一个空的sheet页对象
+- 函数格式：`sheet.cell(rownum, colnum)`
+- 返回值：指定行列的单元格对象；获取内容时调用 `value` 属性。
+- 说明：通过指定行、列确定一个单元格。
 
-函数名称：write(row, col, value)  
-返回值：无  
-说明：对指定的行列单元格内，写入value内容。
+#### xlwt：写入 Excel
 
-#### 最后：xlutils
+**`Workbook()`**
 
-函数格式：copy(Excel对象)  
-返回值：返回一个指定对象的副本  
-说明：在Python中对Excel的修改，都是生成一个对应的副本，修改后保存。
+- 函数名称：`Workbook()`
+- 返回值：新创建的空白 Excel 对象
+- 说明：生成一个不包含任何内容的 Excel 对象。
 
-函数格式：get\_sheet(索引位)  
-返回值：返回一个指定对象副本中的sheet页  
-说明：我们实际修改的数据，都是位于sheet页中。因此要获取到指定的sheet页。
+**`add_sheet()`**
+
+- 函数名称：`add_sheet(sheet名字)`
+- 返回值：新创建的 sheet 页对象
+- 说明：新增一个空白的 sheet 页对象。
+
+**`write()`**
+
+- 函数名称：`write(row, col, value)`
+- 返回值：无
+- 说明：向指定行列的单元格写入 `value`。
+
+#### xlutils：复制和修改 Excel
+
+**`copy()`**
+
+- 函数格式：`copy(Excel对象)`
+- 返回值：指定对象的副本
+- 说明：在 Python 中修改 Excel 时，先生成副本，修改后再保存。
+
+**`get_sheet()`**
+
+- 函数格式：`get_sheet(索引位)`
+- 返回值：指定对象副本中的 sheet 页
+- 说明：实际修改的数据位于 sheet 页中，因此需要先获取指定 sheet 页。
 
 例题：
 
-```bash
+```python
 import xlwt  # 写Excel文件，选用该模块
 import xlrd  # 读取Excel文件，选用该模块
 from xlutils.copy import copy
@@ -120,36 +135,36 @@ if __name__ == '__main__':
 
 ## Python对XML文件的解析
 
-### 1、XML解析的两种方式：DOM与SAX
+### 1. XML解析的两种方式：DOM与SAX
 
 DOM：文档对象模型，是Python处理XML文件的标准模式。一个DOM的解析器在解析XML文档时 ，一次性读入整个文档，把文档中的所有元素（标签和文本）保存在内存中的一个树形结构，然后我们可以利用DOM提供的各种函数，来读取或修改文档中的内容。
 
 SAX：是一种时间驱动的API，利用SAX解析XML 。主要使用解析器负责读取XML文档，并向事件处理器发生事件，比如：元素开始、元素结束。常用在1）大型文档的处理，2）只需要文件的部分内容，或者从文件中得到特定的部分3）建立自己的对象模型。
 
-dom与sax对比：  
-1、DOM解析需要读取整个文档到内存中，并且将所有元素保存到树形结构。那也就意味着，可以根据树形结构导航到任意节点，获取其相关内容。  
-2、SAX解析文档，将文档边读入，边解析的方式，不需要一次性读入全部文档内容，只需要读入一部分即可。同时，因为其边读入边解析的工作方式，能够适应大文件的解析，提高解析效率。
+DOM 与 SAX 对比：
 
-### SAX解析文件步骤：
+1. DOM 解析需要把整个文档读入内存，并将所有元素保存到树形结构中。因此可以根据树形结构导航到任意节点，获取相关内容。
+2. SAX 解析采用边读入、边解析的方式，不需要一次性读入全部文档内容，只读入一部分即可。边读入边解析的工作方式能够适应大文件解析，提高解析效率。
 
-1、创建解析器  
-parser = sax.make\_parser()  
-2、读取xml文档  
-xml.sax.parse(xmlfile)  
-3、设置ContentHandler对象，重写startDocument、endDocument、startElement、endElement方法
+### SAX解析文件步骤
 
-startDocument():文档载入时调用，文档开始  
-endDocument()：当解析器达到文档结尾时调用
+1. 创建解析器：`parser = sax.make_parser()`
+2. 读取 XML 文档：`xml.sax.parse(xmlfile)`
+3. 设置 `ContentHandler` 对象，并重写 `startDocument`、`endDocument`、`startElement`、`endElement` 方法：
+   - `startDocument()`：文档载入时调用，表示文档开始。
+   - `endDocument()`：解析器到达文档结尾时调用。
+   - `startElement(name, attrs)`：遇到 XML 标签时调用，`name` 是标签名，`attrs` 是标签的属性字典。
+   - `endElement(name)`：遇到 XML 标签结束时调用，`name` 是标签名。
+4. 使用 SAX 解析文件时，需要为解析器配置 `ContentHandler`，定义如何解析标签以及处理标签间文本内容的业务逻辑：
 
-startElement(name,attrs):当遇到XML标签时调用，name是标签的名字，attrs标签的属性字典  
-endElement(name):当遇到XML标签结束时调用，name是标签名  
-4、使用SAX解析文件，需要为解析器配置ContentHandler，定义了如何解析标签，以及处理标签间文本内容的业务逻辑。  
-carhandler = CarHandler()  
-parser.setContentHandler(carhandler)
+   ```python
+   carhandler = CarHandler()
+   parser.setContentHandler(carhandler)
+   ```
 
 例题：
 
-```bash
+```python
 from xml.etree import ElementTree
 tree = ElementTree.parse('test.xml')
 root = tree.getroot()  # 获取到根节点

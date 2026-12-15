@@ -12,19 +12,19 @@ categories:
   - "网络与域名"
 ---
 
-# 用双栈 VPS 做 IPv4 → IPv6 的 MySQL 端口转发（socat + systemd）
-
+{% box color:blue 文章说明 %}
 手里只有一台对外可用 IPv4 的服务器，但目标 MySQL 只开在纯 IPv6 机器上时，可以用一台**双栈 VPS**做四层 TCP 转发：在转发机上监听 IPv4 端口，把流量转到目标 IPv6 的 MySQL 端口即可。
 
-本文记录一次实操：把转发机的 `IPv4:13306` 转发到目标 IPv6 `2a01:4f8:151:534a:5a::a:13306`，并做成 systemd 后台服务常驻运行。 
+本文记录一次实操：把转发机的 `IPv4:13306` 转发到目标 IPv6 `2a01:4f8:151:534a:5a::a:13306`，并做成 systemd 后台服务常驻运行。
+{% endbox %}
 
 ## 场景与目标
 
-- 转发机：一台双栈 VPS（外部客户能访问它的 IPv4；它自己能出站访问 IPv6）。  
-- 目标库：MySQL 仅在 IPv6 上可达，地址 `2a01:4f8:151:534a:5a::a`，端口 `13306`。  
+- 转发机：一台双栈 VPS（外部客户能访问它的 IPv4；它自己能出站访问 IPv6）。
+- 目标库：MySQL 仅在 IPv6 上可达，地址 `2a01:4f8:151:534a:5a::a`，端口 `13306`。
 - 目标：外部客户端只需要连 `转发机IPv4:13306`，就能访问目标 MySQL。
 
-注意：这是一种“协议无关”的 TCP 代理，适用于 MySQL 这种纯 TCP 服务。 
+{% note color:amber 使用范围 这是一种“协议无关”的 TCP 代理，适用于 MySQL 这种纯 TCP 服务。 %}
 
 ## 连通性自检（很关键）
 
@@ -34,7 +34,7 @@ categories:
 nc -6vz 2a01:4f8:151:534a:5a::a 13306
 ```
 
-如果不通，优先检查目标机防火墙/安全组是否放行 13306，以及 MySQL 是否真的监听在 IPv6 地址上（例如 bind-address 配置）。 
+如果不通，优先检查目标机防火墙或安全组是否放行 13306，以及 MySQL 是否真的监听在 IPv6 地址上（例如 `bind-address` 配置）。
 
 ## 方案一：临时后台运行（nohup）
 
@@ -57,7 +57,7 @@ pkill -f 'socat TCP4-LISTEN:13306'
 
 长期运行建议交给 systemd：自动重启、开机自启、日志进 journald，维护更省心。
 
-### 1）安装 socat
+### 1. 安装 socat
 
 Debian/Ubuntu：
 
@@ -66,7 +66,7 @@ apt-get update
 apt-get install -y socat
 ```
 
-### 2）创建服务文件
+### 2. 创建服务文件
 
 写入 `/etc/systemd/system/mysql-v4-to-v6-forward.service`：
 
@@ -90,14 +90,14 @@ EOF
 
 这种写法是常见的“用 systemd 管 socat 端口转发”模式：把转发命令写进 `ExecStart=`，用 `Restart=` 确保异常退出后拉起。 
 
-### 3）启动并设置开机自启
+### 3. 启动并设置开机自启
 
 ```bash
 systemctl daemon-reload
 systemctl enable --now mysql-v4-to-v6-forward.service
 ```
 
-### 4）查看状态与日志
+### 4. 查看状态与日志
 
 ```bash
 systemctl status mysql-v4-to-v6-forward.service
@@ -106,7 +106,7 @@ journalctl -u mysql-v4-to-v6-forward.service -f
 
 ## 安全与使用建议
 
-- 强烈建议在转发机上用防火墙只放行“需要访问数据库的来源 IP”，不要把 13306 全网开放（MySQL 暴露公网风险很高）。  
+- 强烈建议在转发机上用防火墙只放行“需要访问数据库的来源 IP”，不要把 13306 全网开放（MySQL 暴露公网风险很高）。
 - 如果你希望客户端仍使用默认 3306，可以把转发机监听端口从 13306 改为 3306（前提是转发机本地 3306 没被占用），转发目标端口仍然是 13306。
 
 ***

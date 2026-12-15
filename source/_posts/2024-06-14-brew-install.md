@@ -10,21 +10,25 @@ tags:
   - "Python"
 ---
 
-- 工具 - brew install 安装指定版本软件（protobuf 为例）
+{% box color:blue 文章说明 %}
+本文介绍如何使用 Homebrew 安装指定版本的软件，并以 `protobuf` 为例。
+{% endbox %}
 
-### 前言
+## 前言
 
-在 macOS 下使用 homebrew 安装软件时，默认情况下安装了最新的版本。有时候我们需要老版本的时候，homebrew 并没有提供较为便捷的方式。
+在 macOS 下使用 Homebrew 安装软件时，默认会安装最新版本。需要旧版本时，Homebrew 并没有提供特别便捷的方式。
 
 本文以 protobuf 为例讲解 brew install 如何安装指定版本软件。
 
-### 安装
+## 安装
 
-查找 rb 文件地址
+查找 `rb` 文件地址：
 
 ```bash
+brew info protobuf
+```
 
-❯ brew info protobuf
+```text
 ==> protobuf: stable 21.5 (bottled), HEAD
 Protocol buffers (Google's data interchange format)
 https://github.com/protocolbuffers/protobuf/
@@ -46,32 +50,33 @@ Emacs Lisp files have been installed to:
 install: 191,131 (30 days), 490,097 (90 days), 1,535,759 (365 days)
 install-on-request: 46,962 (30 days), 111,247 (90 days), 316,495 (365 days)
 build-error: 157 (30 days
-
 ```
 
-使用 brew info 获取到 protobuf.rb 的地址为 https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/protobuf.rb
+从输出中可以找到 `protobuf.rb` 的地址：
 
-### 查找指定版本 rb 文件
+https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/protobuf.rb
 
-浏览器打开 protobuf.rb 的地址，并点击 History。
+## 查找指定版本 rb 文件
+
+在浏览器中打开上面的 `protobuf.rb` 地址，点击 **History**。
 
 ![image.png][1]
 
-找到指定版本的 commit （这里以 3.19.4 版本为例），并点击 commit 号查看文件。
+找到指定版本的 commit（这里以 3.19.4 为例），点击 commit 号查看文件。
 
 ![image.png][2]
 
-点击 View file 查看文件内容。
+点击 **View file** 查看文件内容。
 
 ![image.png][3]
 
-点击 Raw。
+点击 **Raw**。
 
 ![image.png][4]
 
-### 保存 rb 文件
+## 保存 rb 文件
 
-保存文件，并命名为 protobuf.rb。
+保存文件，并命名为 `protobuf.rb`。
 
 ![image.png][5]
 
@@ -79,23 +84,28 @@ build-error: 157 (30 days
 
 ![image.png][6]
 
-### 安装指定版本 protobuf
+## 安装指定版本 protobuf
 
 ```bash
-❯ protoc --version
+protoc --version
+cd ~/Desktop
+brew unlink protobuf
+brew install ./protobuf.rb
+protoc --version
+```
+
+版本应分别显示安装前和安装后的结果：
+
+```text
 libprotoc 3.21.5
-❯ cd ~/Desktop
-❯ brew unlink protobuf
-❯ brew install ./protobuf.rb
-❯ protoc --version
 libprotoc 3.19.4
 ```
 
 ![image.png][7]
 
-### 小结
+## 小结
 
-使用 homebrew 安装指定版本的其他软件也是类似的操作，希望能帮助到大家。
+使用 Homebrew 安装其他指定版本软件时，也可以参考同样的流程。
 
 
   [1]: /uploads/2024/06/2867528870.png

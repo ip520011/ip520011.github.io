@@ -13,33 +13,42 @@ categories:
   - "监控与自动化"
 ---
 
-# 前期准备
+## 前期准备
 
-1. Cloudflare 用来配置 CDN 和 SSL 证书
-2. 一个域名（如 qq.com）
+1. Cloudflare 账号，用来配置 CDN 和 SSL 证书。
+2. 一个域名（如 `qq.com`）。
 3. 两台服务器，A 服务器安装 Dashboard 面板 与 Nginx，B 服务器安装 Agent 探针。如果需要，也可以选择将两者安装在同一台服务器上。
 
-# 1. Cloudflare 配置
+## 1. Cloudflare 配置
 
-1.1 添加 A 记录，指定到 A 服务器 IP
+### 1. 添加 A 记录
+
+添加 A 记录，指定到 A 服务器 IP：
+
 ![md3wlgis.png](/uploads/2025/07/269421606.png)
 
-1.2 开启 gRPC 与 WebSockets
+### 2. 开启 gRPC 与 WebSockets
+
+开启 gRPC 与 WebSockets：
+
 ![md3wmrhw.png](/uploads/2025/07/1892129567.png)
 
-1.3 创建 SSL 证书，并复制到 A 服务器 /etc/ssl/private/ 目录
+### 3. 上传 SSL 证书
+
+创建 SSL 证书，并复制到 A 服务器的 `/etc/ssl/private/` 目录：
+
 ![md3wn41x.png](/uploads/2025/07/1024127594.png)
 
-```bash
+```text
 证书（.cer） 复制到 /etc/ssl/private/fullchain.cer
 私钥（.key） 复制到 /etc/ssl/private/private.key
 ```
 
-# 2. 安装 Dashboard 哪吒监控面板
+## 2. 安装 Dashboard 哪吒监控面板
 
-哪吒面板（Dashboard）用于管理和展示探针数据。 官方手册
+哪吒面板（Dashboard）用于管理和展示探针数据。官方手册见项目文档。
 
-2.1 执行脚本
+### 1. 执行脚本
 
 ```bash
 # 海外服务器（GitHub）：
@@ -49,12 +58,13 @@ curl -L https://raw.githubusercontent.com/nezhahq/scripts/refs/heads/main/instal
 curl -L https://gitee.com/naibahq/scripts/raw/main/install.sh -o nezha.sh && chmod +x nezha.sh && sudo CN=true ./nezha.sh
 ```
 
-2-2. 安装流程
+### 2. 安装流程
+
 ![md3wnma6.png](/uploads/2025/07/3275110972.png)
 
-# 3. 安装 Nginx 并配置反向代理
+## 3. 安装 Nginx 并配置反向代理
 
-3.1 安装 Nginx
+### 1. 安装 Nginx
 
 ```bash
 # 更新系统并安装 Nginx：
@@ -66,14 +76,11 @@ apt install -y nginx
 openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
 ```
 
-3.2. 配置 Nginx 反向代理、gRPC
+### 2. 配置 Nginx 反向代理与 gRPC
 
-```bash
-# 打开 Nginx 配置文件：
-/etc/nginx/nginx.conf
-```
+编辑 `/etc/nginx/nginx.conf`：
 
-```yml
+```nginx
 #user  nobody;
 worker_processes  1;
 
@@ -173,79 +180,85 @@ http {
 }
 ```
 
-3.3. 重启 Nginx
+### 3. 重启 Nginx
 
 ```bash
-# 检查配置文件的语法和正确性
 nginx -t
+```
 
-### 结果解释
+配置检查结果：
+
+```text
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok      # 语法正确
 nginx: configuration file /etc/nginx/nginx.conf test is successful      # 正常启动
+```
 
-# 重启 Nginx 并检查其运行状态：
+重启 Nginx 并检查运行状态：
+
+```bash
 systemctl restart nginx && systemctl status nginx
 ```
 
-# 4. 安装 Agent 探针
+## 4. 安装 Agent 探针
 
-登录 （Dashboard） 面板，首次登录的默认用户名和密码均为 admin，并复制 Agent 安装命令，并在 B 服务器 安装。
+登录 Dashboard 面板，首次登录的默认用户名和密码均为 `admin`。复制 Agent 安装命令，然后在 B 服务器安装。
+
 ![md3woc5t.png](/uploads/2025/07/3949617640.png)
 
+在 B 服务器安装必要组件：
+
 ```bash
-# 安装 必要组件
 apt update
 apt install -y curl wget sudo unzip
+```
 
-### 安装 Agent 演示
-root@s38455:~# curl -L https://raw.githubusercontent.com/nezhahq/scripts/main/agent/install.sh -o agent.sh && chmod +x agent.sh && env NZ_SERVER=qq.com:443 NZ_TLS=true NZ_CLIENT_SECRET=DFF4dDF44ffsfdfdfFFF ./agent.sh
+然后执行面板生成的 Agent 安装命令。示例：
+
+```bash
+curl -L https://raw.githubusercontent.com/nezhahq/scripts/main/agent/install.sh -o agent.sh && chmod +x agent.sh && env NZ_SERVER=qq.com:443 NZ_TLS=true NZ_CLIENT_SECRET=DFF4dDF44ffsfdfdfFFF ./agent.sh
+```
+
+输出示例：
+
+```text
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  4947  100  4947    0     0  15564      0 --:--:-- --:--:-- --:--:-- 15605
 Installing...
 2025/03/07 01:04:15 Successfully executed action install!
-nezha-agent successfully installed  # 说明成功
+nezha-agent successfully installed  # 说明安装成功
 ```
 
-# 5. 美化面板 Dashboard 与 监控节点
+## 5. 美化面板 Dashboard 与监控节点
 
-```bash
-# NezhaDash官方文档：
-https://nezhadash-docs.buycoffee.top/custom-code
+- NezhaDash 官方文档：<https://nezhadash-docs.buycoffee.top/custom-code>
+- 服务器公开备注生成器：<https://nezhainfojson.pages.dev/>
+- 哪吒探针最简单美化教程：<https://1keji.net/t/topic/31>
+- <https://dnsdaquan.com/>
+- <https://ipw.cn/doc/else/dns.html>
+- ICMP Ping 节点：<https://www.nodeseek.com/post-82748-1>
+- TCP-Ping 节点：<https://www.nodeseek.com/post-68572-1>
+- TCP-Ping 节点：<https://hunter.qianxin.com>
 
-# 服务器公开备注生成器:
-https://nezhainfojson.pages.dev/
+语法搜索：
 
-# 哪吒探针最简单美化教程
-https://1keji.net/t/topic/31
-
-https://dnsdaquan.com/
-https://ipw.cn/doc/else/dns.html
-# ICMP Ping 节点
-https://www.nodeseek.com/post-82748-1
-
-# TCP-Ping 节点
-https://www.nodeseek.com/post-68572-1
-
-# TCP-Ping 节点
-https://hunter.qianxin.com
-语法搜索：ip.city="广州" AND ip.isp="电信" AND (ip.port=80 OR ip.port=443) AND ip.asn="4134"
+```text
+ip.city="广州" AND ip.isp="电信" AND (ip.port=80 OR ip.port=443) AND ip.asn="4134"
 ```
 
-# 6. 安全设置
+## 6. 安全设置
 
-6.1 （Dashboard） 面板开启 OAuth2 绑定第三方网站账户 官方说明
+### 1. 开启 OAuth2
 
-访问 GitHub 开发者设置 创建 OAuth 应用，并记录 Client ID 与 Client secrets：
+1. 访问 GitHub 开发者设置，创建 OAuth 应用，并记录 `Client ID` 与 `Client secrets`：
+
 ![md3wozzo.png](/uploads/2025/07/2816808363.png)
 ![md3wpepn.png](/uploads/2025/07/3237870929.png)
 ![md3wpqsk.png](/uploads/2025/07/1690312089.png)
 
-2. 打开 Dashboard 面板配置，设置 OAuth2
+2. 打开 `/opt/nezha/dashboard/data/config.yaml`，添加以下 OAuth2 配置：
 
-```bash
-# 打开 /opt/nezha/dashboard/data/config.yaml 面板（Dashboard） 配置，添加下面代码：
-
+```yaml
 oauth2:
   GitHub:
     clientid: "FF5sdfsfsbdb23dbf"  # 替换你的 Client ID
@@ -258,18 +271,16 @@ oauth2:
 ```
 
 3. 登录 Dashboard 面板，进入个人信息，完成 GitHub 授权，即可通过 GitHub 账号登录面板。
-![md3wq6xx.png](/uploads/2025/07/1065219700.png)
 
-4. 授权 第三方网站 登录成功后，可到 更新个人资料 禁止密码登录。
+   ![md3wq6xx.png](/uploads/2025/07/1065219700.png)
 
-6.2 关闭 探针（Agent）远程控制功能
+4. 第三方网站授权登录成功后，可以进入“更新个人资料”禁用密码登录。
 
-把 disable_command_execute: 改成 true
+### 2. 关闭 Agent 远程控制功能
 
-```bash
-# 探针（Agent） 配置
-打开 /opt/nezha/agent/config.yml
+1. 打开 `/opt/nezha/agent/config.yml`，将 `disable_command_execute` 改为 `true`：
 
+```yaml
 client_secret: DXwVsdfsdfsfdsdf545s4f  # 探针客户端密钥，必须与哪吒面板中的密钥匹配，否则无法连接
 debug: false  # 是否开启调试模式，true 开启详细日志，false 关闭（建议保持 false）
 disable_auto_update: false # 是否禁用自动更新，true 禁用，false 允许探针自动更新
@@ -292,12 +303,16 @@ use_ipv6_country_code: false  # 是否使用 IPv6 进行国家/地区判断，fa
 uuid: sdfsdf-0243480-3444-4343-gdfgdfg4343  # 探针唯一标识符，必须保持唯一，否则可能导致数据冲突
 ```
 
-2. 重启让配置生效
+2. 重启使配置生效：
 
 ```bash
 # 运行 哪吒监控管理脚本，选择 3. 重启并更新面板
 ./nezha.sh
+```
 
+脚本菜单输出：
+
+```text
 哪吒监控管理脚本
 --- https://github.com/nezhahq/nezha ---
 1.  安装面板端
@@ -312,10 +327,14 @@ uuid: sdfsdf-0243480-3444-4343-gdfgdfg4343  # 探针唯一标识符，必须保�
 请输入选择 [0-6]: 3
 ```
 
-7. 按照上述方法操作，绝对能正常搭建并使用，但可能由于你开启了某些功能导致冲突，以下是排查问题时可能用到的命令
+## 7. 故障排查
+
+按照上述方法操作通常可以正常搭建并使用，但如果开启了某些功能后发生冲突，可以使用以下命令排查。
+
+测试 gRPC 服务：
 
 ```bash
-测试 gRPC 服务： curl https://qq.com:443/proto.NezhaService/ -H "Content-Type:application/grpc" -X POST -v
+curl https://qq.com:443/proto.NezhaService/ -H "Content-Type:application/grpc" -X POST -v
 ```
 
-7.1 按照教程操作后，探针（Agent）无法连接的解决方法
+### Agent 无法连接

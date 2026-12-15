@@ -13,15 +13,21 @@ categories:
   - "Docker 与自托管"
 ---
 
-> 国外版教程见官方文档：https://docs.docker.com/engine/install/debian/
+{% note color:blue 官方文档 国外版教程见 Docker 官方文档：<https://docs.docker.com/engine/install/debian/>。 %}
 
-# 系统环境
+## 系统环境
 
-debian11
+Debian 11。
+
+查看系统版本：
 
 ```bash
-# 查看系统版本
-> cat /etc/os-release
+cat /etc/os-release
+```
+
+输出示例：
+
+```text
 PRETTY_NAME="Debian GNU/Linux 11 (bullseye)"
 NAME="Debian GNU/Linux"
 VERSION_ID="11"
@@ -33,10 +39,9 @@ SUPPORT_URL="https://www.debian.org/support"
 BUG_REPORT_URL="https://bugs.debian.org/
 ```
 
-# 使用 apt 源进行安装
+## 使用 apt 源进行安装
 
-> 提示
-> debian12 安装见华为云官方文档
+{% note color:amber 安装提示 Debian 12 的安装方法见华为云官方文档。 %}
 
 ```bash
 # 添加Docker官方GPG密钥
@@ -59,7 +64,7 @@ sudo add-apt-repository "deb [arch=amd64] https://mirrors.aliyun.com/docker-ce/l
 sudo apt-get update
 ```
 
-# 安装 docker-ce
+## 安装 docker-ce
 
 ```bash
 apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
@@ -67,39 +72,41 @@ apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
 docker -v
 ```
 
-# 配置 docker 国内镜像和参数设置
+## 配置 docker 国内镜像和参数设置
 
-> 提示
-> 2024.6 国内镜像加速服务一夜之间全被干掉了（🤣 我们 XX 真是太自信、太伟大了）
-> 请自建镜像加速服务，可参考
+{% box color:amber 镜像加速说明 %}
+2024.6 国内镜像加速服务一夜之间全被干掉了（🤣 我们 XX 真是太自信、太伟大了）。请自建镜像加速服务，可参考：
 
-> https://github.com/dqzboy/Docker-Proxy > https://github.com/motao123/built-docker
+- <https://github.com/dqzboy/Docker-Proxy>
+- <https://github.com/motao123/built-docker>
 
-> ~~阿里云 docker 镜像控制台地址：https://cr.console.aliyun.com/cn-hangzhou/instances/mirrors~~
+~~阿里云 Docker 镜像控制台地址：<https://cr.console.aliyun.com/cn-hangzhou/instances/mirrors>~~
+{% endbox %}
 
 ```bash
 vim /etc/docker/daemon.json
 ```
 
-添加下面内容到 daemon.json 中
+将以下内容添加到 `daemon.json`：
 
-```bash
+```json
 {
-    "registry-mirrors": [
-        "你的加速服务地址"
-    ],
-    "log-driver": "json-file",
-    "log-opts": {
-        "max-size": "10m",
-        "max-file": "3"
-    }
+  "registry-mirrors": [
+    "你的加速服务地址"
+  ],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3"
+  }
 }
 ```
 
-- registry-mirrors 中配置了 docker 镜像加速地址
-- log-driver 设置将日志写入 json-file，默认值
-- log-opts 设置了日志大小，max-size=10m，意味着一个容器日志大小上限是 10M， max-file=3，意味着一个容器有三个日志，分别是 id+.json、id+1.json、id+2.json
-  设置完成后重启 docker
+- `registry-mirrors` 中配置了 Docker 镜像加速地址。
+- `log-driver` 将日志写入 `json-file`，这是默认值。
+- `log-opts` 设置日志大小：`max-size=10m` 表示单个容器日志上限为 10M；`max-file=3` 表示一个容器保留三个日志，分别是 `id+.json`、`id+1.json`、`id+2.json`。
+
+设置完成后重启 Docker：
 
 ```bash
 systemctl restart docker
@@ -107,7 +114,7 @@ systemctl restart docker
 docker info
 ```
 
-拉取个镜像测试
+拉取一个镜像进行测试：
 
 ```bash
 # 使用 time 统计所花费的总时间
@@ -116,9 +123,9 @@ time docker pull nginx:latest
 docker run --rm nginx:latest
 ```
 
-# 安装 docker-compose（可选）
+## 安装 docker-compose（可选）
 
-> 如果安装了 docker-compose-plugin 的话就不需要安装这个了，此外由于网络问题，国内下载不下来的话需要手动下载并上传到服务器上，自行替换最新版本
+{% note color:amber 可选安装 如果已经安装 `docker-compose-plugin`，就不需要再安装这里的独立版本。由于网络问题，国内无法下载时需要手动下载并上传到服务器，自行替换最新版本。 %}
 
 ```bash
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.23.3/docker-compose-linux-x86_64" -o /usr/local/bin/docker-compose

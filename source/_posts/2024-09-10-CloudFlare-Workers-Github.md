@@ -10,42 +10,53 @@ tags:
   - "Python"
 ---
 
-> 项目地址：hunshcn/gh-proxy: github release、archive 以及项目文件的加速项目
-> 项目简介：github release、archive 以及项目文件的加速项目，支持 clone，有 Cloudflare Workers 无服务器版本以及 Python 版本
+{% box color:blue 项目说明 %}
+**项目地址**：`hunshcn/gh-proxy`
 
-1. 注册一个 CloudFlare 账户
-2. 进入 CF Workers 页面，点击 创建应用程序
+GitHub release、archive 以及项目文件的加速项目，支持 `clone`，提供 Cloudflare Workers 无服务器版本和 Python 版本。
+{% endbox %}
 
-![image.png][1]
+## 创建 Worker
 
-3. 点击 创建 Worker
+1. 注册一个 Cloudflare 账户。
+2. 进入 Cloudflare Workers 页面，点击 **创建应用程序**。
 
-![image.png][2]
+   ![image.png][1]
 
-4. 按需填写 名称，点击右下角 部署
+3. 点击 **创建 Worker**。
 
-![image.png][3]
+   ![image.png][2]
 
-5. 点击 编辑代码
+4. 按需填写名称，点击右下角的 **部署**。
 
-![image.png][4]
+   ![image.png][3]
 
-6. 将代码复制并替换编辑框里的内容，点击右边的 保存并部署，返回刚才的管理页面
+## 部署代码
 
-> 代码地址：cdn.jsdelivr.net/gh/hunshcn/gh-proxy@master/index.js
+1. 点击 **编辑代码**。
+
+   ![image.png][4]
+
+2. 将代码复制并替换编辑框中的内容，点击右侧的 **保存并部署**，然后返回管理页面。
+
+{% note color:amber 代码地址 `https://cdn.jsdelivr.net/gh/hunshcn/gh-proxy@master/index.js` %}
 
 ![image.png][5]
 
-1. 点击查看链接，显示如下界面即为成功
+## 验证访问
+
+点击查看链接，显示如下界面即表示部署成功：
 
 ![image.png][6]
 ![image.png][7]
 
-> # Cloudflare Workers 计费
+## 计费说明
 
-> 到 overview 页面可参看使用情况。免费版每天有 10 万次免费请求，并且有每分钟 1000 次请求的限制。
+{% box color:amber 免费额度 %}
+到 Overview 页面可以查看使用情况。免费版每天有 10 万次请求额度，并且每分钟限制 1000 次请求。
 
-> 如果不够用，可升级到 $5 的高级版本，每月可用 1000 万次请求（超出部分 $0.5/百万次请求）。
+如果不够用，可以升级到 $5 的高级版本，每月可用 1000 万次请求，超出部分按 $0.5/百万次请求计费。
+{% endbox %}
 
 [1]: /uploads/2024/09/6210404.png
 [2]: /uploads/2024/09/1066144565.png

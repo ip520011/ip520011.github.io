@@ -11,23 +11,26 @@ tags:
   - "Prometheus"
 ---
 
-> 由于最近公司服务频繁出问题，老板很生气，下面的人都很不好过，于是老大让加一下业务监控，来观察线上数据状态。
-> 但是由于 qa 环境数据量太少，所以自己搭建了一套环境做相关监控，并且写了个脚本模仿生产上的数据，并且做了很多指标，写了一些 Grafana 的 PromQL 语法，网上的资料也很少，我就来补充一下，这个下一章再讲。
+{% box color:blue 文章背景 %}
+由于最近公司服务频繁出问题，老板很生气，下面的人都很不好过，于是老大让加一下业务监控，来观察线上数据状态。但是由于 QA 环境数据量太少，所以自己搭建了一套环境做相关监控，并且写了个脚本模仿生产上的数据，还做了很多指标、写了一些 Grafana 的 PromQL 语法。网上的资料也很少，这里先补充环境搭建，监控脚本放到下一章。
+{% endbox %}
 
-注意：
+## 准备工作
 
-- docker 和 docker-compose 请自行下载安装
+{% note color:amber 环境依赖 Docker 和 Docker Compose 请自行下载安装。 %}
 
-1. 创建相关目录并给予权限，持久化目录需要给 777 权限，否则容器启动失败
+### 创建数据目录
+
+创建相关目录并授予权限。持久化目录需要 `777` 权限，否则容器可能启动失败：
 
 ```bash
 cd ~ && mkdir prometheus && chmod 777 prometheus
 cd prometheus && mkdir grafana_data prometheus_data && chmod 777 grafana_data prometheus_data
 ```
 
-./docker-compose.yml
+## 配置 docker-compose.yml
 
-```yml
+```yaml
 version: "3.7"
 services:
   node-exporter:
@@ -55,34 +58,36 @@ services:
       - "./grafana_data:/var/lib/grafana"
 ```
 
-注：prometheus 主机需要部署以上容器，其他被监控主机只需要部署 node-exporter
+{% note color:amber 部署范围 Prometheus 主机需要部署以上全部容器，其他被监控主机只需要部署 `node-exporter`。 %}
 
-2. prometheus 配置文件(根据自己的服务器 ip 进行修改 targets 内容)
+## 配置 prometheus.yml
 
-./prometheus.yml
+根据自己的服务器 IP 修改 `targets` 内容：
 
-```yml
+```yaml
 global:
   scrape_interval:     15s # 默认抓取周期
   external_labels:
     monitor: 'codelab-monitor'
 scrape_configs:
-  - job_name: 'node-exporter' #服务的名称
+  - job_name: 'node-exporter' # 服务的名称
     scrape_interval: 5s
-    metrics_path: /metrics  #获取指标的url
+    metrics_path: /metrics # 获取指标的 URL
     static_configs:
-      - targets: ['139.224.224.229:9100'] # 这个为监听指定服务服务的ip和port，需要修改为自己的ip，貌似云服务必须用公网ip
+      - targets: ['139.224.224.229:9100'] # 监听服务的 IP 和端口，需要修改为自己的 IP
 ```
 
-3. docker-compose 启动
+## 启动服务
 
 ```bash
-docker-compose up -d         # 挂载目录给权限，不然会启动失败
+docker-compose up -d # 挂载目录需要权限，否则会启动失败
 ```
 
-如果启动报如下的"没有权限"错误：
+### 权限报错处理
 
-```bash
+如果启动时出现下面的“没有权限”错误：
+
+```text
 grafana0         | You may have issues with file permissions, more information here: http://docs.grafana.org/installation/docker/#migrate-to-v51-or-later
 grafana0         | mkdir: can't create directory '/var/lib/grafana/plugins': Permission denied
 grafana0         | GF_PATHS_DATA='/var/lib/grafana' is not writable.
@@ -99,39 +104,47 @@ grafana0         | You may have issues with file permissions, more information h
 grafana0         | mkdir: can't create directory '/var/lib/grafana/plugins': Permission denied
 ```
 
-则需要将挂载目录赋予权限，即：
+需要为挂载目录授予权限：
 
 ```bash
-chmod 777 grafana_data/ prometheus_data/ #个人根据配置文件中具体的挂在目录进行权限修改
+chmod 777 grafana_data/ prometheus_data/ # 根据配置文件中的实际挂载目录修改
 ```
 
-4. 访问主机的 9090 端口可以查到 Prometheus 监控到的数据，访问 3000 端口是 grafana 的界面
+### 访问管理页面
 
-```bash
-账密admin/admin
-```
+- Prometheus：`http://服务器 IP:9090`，可以查看监控数据。
+- Grafana：`http://服务器 IP:3000`，默认账号和密码均为 `admin`。
 
-5. 配置监控，点击齿轮，选择 Data Sources
-![image.png][1]
+## 配置 Grafana
 
-6. 点击 Add data source
-![image.png][2]
+1. 点击齿轮图标，选择 **Data Sources**。
 
-7. 填写 prometheus 地址 ip+端口或者主机名+端口（需要配置 hosts）
-![image.png][3]
+   ![image.png][1]
 
-8. 点击 save&test
-![image.png][4]
+2. 点击 **Add data source**。
 
-9. 点击+号，选择 import
-![image.png][5]
+   ![image.png][2]
 
-10. 输入模板号 9276，点击 load。    8919
-![image.png][6]
-![image.png][7]
+3. 填写 Prometheus 地址，可以使用 `IP:端口` 或 `主机名:端口`；使用主机名时需要配置 `hosts`。
 
-11. 导入模板完成
-![image.png][8]
+   ![image.png][3]
+
+4. 点击 **Save & test**。
+
+   ![image.png][4]
+
+5. 点击加号，选择 **Import**。
+
+   ![image.png][5]
+
+6. 输入模板号 `9276`，点击 **Load**；另一个模板号为 `8919`。
+
+   ![image.png][6]
+   ![image.png][7]
+
+7. 模板导入完成。
+
+   ![image.png][8]
 
 
   [1]: /uploads/2024/06/3017092047.png

@@ -12,9 +12,9 @@ tags:
   - "Typecho"
 ---
 
-## 1.编辑 docker-compose.yml 文件：
+## 编写 docker-compose.yml
 
-```yml
+```yaml
 version: "3"
 
 services:
@@ -35,17 +35,17 @@ services:
 networks:
   typecho-network:
     driver: bridge
-
 ```
 
-### 2.运行 Typecho
+## 启动 Typecho
 
 ```bash
 docker compose up -d
 ```
 
-1. 浏览器打开网址：域名或 IP:端口
+## 初始化 Typecho
 
-2. 填写个人信息数据库地址这个字段用 sqlite，数据库选择 typecho.db
+1. 在浏览器中打开 `域名或 IP:端口`。
+2. 填写个人信息；数据库类型选择 `SQLite`，数据库文件选择 `typecho.db`。
 
-> 注: 如果数据库写入失败，则执行 chmod -R 777 app/usr/
+{% note color:amber 权限问题 如果数据库写入失败，执行 `chmod -R 777 app/usr/`。 %}

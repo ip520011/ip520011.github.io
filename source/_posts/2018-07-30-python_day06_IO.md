@@ -9,9 +9,9 @@ tags:
   - "旧站归档"
 ---
 
-## 10、文件输入输出（IO）
+## 10. 文件输入输出（IO）
 
-### 1）格式化函数
+### 1. 格式化函数
 
 repr()  
 函数格式：repr(Object)  
@@ -19,7 +19,7 @@ repr()
 说明：该函数，将参数中的对象进行处理，变为字符串类型，其中如果参数为字符串仍然会在外部加上“”，其内部的字符串的边界符仍然存在。  
 例如：
 
-```bash
+```text
 repr('hello world')
 "'hello world'"
 ```
@@ -30,19 +30,19 @@ rjust()/ljust()/center()
 返回值：无  
 说明：该函数，将输出的字符串居右(居左/居中)对其，左侧(右侧/两侧)使用参数中规定的空格数来对齐
 
-### 2）文本文件的输入输出
+### 2. 文本文件的输入输出
 
 文本文件的操作步骤：
 
-### 1、打开文件
+### 1. 打开文件
 
 函数格式：open(file,mode,buffering,encoding)  
 返回值：返回一个文件对象，用来对文件进行操作。  
 说明：该函数主要是进行文件打开操作，如果文件不存在就新建一个文件。如果存在就打开原有文件。
 
-### 2、操作文件
+### 2. 操作文件
 
-#### 1）写文件
+#### 1. 写文件
 
 函数格式：write(str)  
 返回值：返回所写入文件的字符串中的字符数。  
@@ -51,7 +51,7 @@ rjust()/ljust()/center()
 返回值：无  
 说明：该函数可以使用列表、字符串、元组、集合、字典等作为参数，其中这些序列中的元素必须为字符串类型，同时也可以一次性写入多行字符串。
 
-#### 2）读文件
+#### 2. 读文件
 
 函数格式：read(\[size\])  
 返回值：返回按字节逐一读取的数据。  
@@ -65,18 +65,18 @@ rjust()/ljust()/center()
 返回值：返回一个包含多个字符串的列表。  
 说明：该函数能够一次性将文件中的数据全部读取出来，然后将文件中每行字符串，作为一个列表的元素，将其组装成一个列表返回。
 
-### 3、关闭文件
+### 3. 关闭文件
 
 函数格式：close()  
 返回值：无  
 说明：当我们操作文件时，进行相关的写入操作，Python将数据写入文件之前，会将文件保存在文件缓冲区中，在我们调用close()函数时，首先会将文件缓冲区内还没有写入到文件中的数据进行刷新并强制写入文件，然后关闭Python与文件的通道，释放相关资源。
 
-### 4、json格式处理
+### 4. json格式处理
 
 在Python中，提供了json模块可以实现对特殊数据结构的读写。比如：列表和字典。  
 1）将嵌套列表或字典转为json格式数据
 
-```bash
+```python
 import json
 item = json.dumps(list/dict)
 file.writelines(item)
@@ -86,12 +86,12 @@ json.dump(list, file)
 
 2)将文件中的列表或字典json字符串读取出来
 
-```bash
+```text
 f= open(file,mode)
 json.load(f)
 ```
 
-### 5、文件及路径操作函数
+### 5. 文件及路径操作函数
 
 1）isfile()与isdir() （os.path模块）  
 函数格式：os.path.isfile(file)  
@@ -152,9 +152,9 @@ isdir()
 p = Path(‘c:\\pythoncode\\etc’)  
 具体方法，大家自行学习。
 
-## 3、二进制文件的输入输出
+## 3. 二进制文件的输入输出
 
-### 1）、struct和pickle
+### 1. 、struct和pickle
 
 #### 使用struct模块，进行数据的输入输出
 
@@ -177,7 +177,7 @@ pickle.load(f)
 注意，在使用时，我们能够观察到该模块的dump和load函数，与前面所学的json模块的函数一致，在Python中json与pickle都能够实现序列化和反序列化的两个模块。  
 在实际的使用中，推荐使用pickle 模块。
 
-### 2）文件定位
+### 2. 文件定位
 
 函数格式：seek(n)  
 返回值：返回指定的位置  
@@ -195,49 +195,64 @@ size = path.getsize(‘myfile.txt’)
 
 ## Python对Excel文件的操作
 
-### 1、需要三个主要的模块
+### 1. 需要三个主要的模块
 
-xlrd:用来读取Excel文件中的内容  
-xlwt：用来生成Excel文件  
-xlutils：用来实现Excel文件的复制
+- `xlrd`：读取 Excel 文件中的内容。
+- `xlwt`：生成 Excel 文件。
+- `xlutils`：复制和修改 Excel 文件。
 
-### 2、
+### 2. 模块的基本使用
 
-#### 首先：xlrd
+#### xlrd：读取 Excel
 
-open\_workbook()  
-函数格式：open\_workbook(文件名)  
-返回值：返回Excel对象  
-说明：打开指定的Excel文件，生成一个Excel对象用来实现读取行、列及单元格内容
+**`open_workbook()`**
 
-函数格式：sheet\_by\_name(sheet页面名)/sheet\_by\_index(sheet页索引位，默认从0开始)  
-返回值：sheet页对象  
-说明：找到指定的sheet页，生成一个对应的sheet页对象，对其内部的数据进行检索
+- 函数格式：`open_workbook(文件名)`
+- 返回值：Excel 对象
+- 说明：打开指定的 Excel 文件，生成一个用于读取行、列及单元格内容的对象。
 
-函数格式：sheet.cell(rownum,colnum)  
-返回值：返回指定行列的单元格对象，如果要获取其中的内容，调用value属性。  
-说明：通过指定行、列，能够确认一个单元格。
+**`sheet_by_name()` / `sheet_by_index()`**
 
-#### 其次：xlwt
+- 函数格式：`sheet_by_name(sheet页面名)` / `sheet_by_index(sheet页索引位，默认从 0 开始)`
+- 返回值：sheet 页对象
+- 说明：找到指定的 sheet 页，生成对应的 sheet 页对象，用于检索内部数据。
 
-函数名称：Workbook()  
-返回值：返回一个新创建的Excel空对象  
-说明：该函数用来生成一个Excel对象，但是该对象没有任何内容
+**`sheet.cell()`**
 
-函数名称：add\_sheet(sheet名字)  
-返回值：返回一个新创建的sheet页对象  
-说明：该函数用来新增一个空的sheet页对象
+- 函数格式：`sheet.cell(rownum, colnum)`
+- 返回值：指定行列的单元格对象；获取内容时调用 `value` 属性。
+- 说明：通过指定行、列确定一个单元格。
 
-函数名称：write(row, col, value)  
-返回值：无  
-说明：对指定的行列单元格内，写入value内容。
+#### xlwt：写入 Excel
 
-#### 最后：xlutils
+**`Workbook()`**
 
-函数格式：copy(Excel对象)  
-返回值：返回一个指定对象的副本  
-说明：在Python中对Excel的修改，都是生成一个对应的副本，修改后保存。
+- 函数名称：`Workbook()`
+- 返回值：新创建的空白 Excel 对象
+- 说明：生成一个不包含任何内容的 Excel 对象。
 
-函数格式：get\_sheet(索引位)  
-返回值：返回一个指定对象副本中的sheet页  
-说明：我们实际修改的数据，都是位于sheet页中。因此要获取到指定的sheet页。
+**`add_sheet()`**
+
+- 函数名称：`add_sheet(sheet名字)`
+- 返回值：新创建的 sheet 页对象
+- 说明：新增一个空白的 sheet 页对象。
+
+**`write()`**
+
+- 函数名称：`write(row, col, value)`
+- 返回值：无
+- 说明：向指定行列的单元格写入 `value`。
+
+#### xlutils：复制和修改 Excel
+
+**`copy()`**
+
+- 函数格式：`copy(Excel对象)`
+- 返回值：指定对象的副本
+- 说明：在 Python 中修改 Excel 时，先生成副本，修改后再保存。
+
+**`get_sheet()`**
+
+- 函数格式：`get_sheet(索引位)`
+- 返回值：指定对象副本中的 sheet 页
+- 说明：实际修改的数据位于 sheet 页中，因此需要先获取指定 sheet 页。
