@@ -129,3 +129,13 @@ features:
     tilt: true
   heti:
     enabled: true
+
+inject:
+  head_end: |
+    <style>
+      .md-text .highlight,
+      .md-text .highlight > table,
+      .md-text .highlight pre {
+        text-align: left;
+      }
+    </style>
